@@ -1,0 +1,74 @@
+/* ===== ANIMACIONES GLOBALES ===== */
+
+/* Fade in up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadein-up {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+    opacity: 0;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Pulse para marcadores */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Hover en tarjetas de propiedades */
+.property-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.property-image img {
+    transition: transform 0.5s;
+}
+
+/* Botón con flecha animada */
+.btn i {
+    transition: transform 0.3s;
+}
+
+.btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Efecto sutil en agentes */
+.agent-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}

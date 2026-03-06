@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo Inmobiliario · Propiedades exclusivas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Nuestros CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Nexo<span>Inmobiliario</span></a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#propiedades">Propiedades</a></li>
+                <li><a href="#agentes">Agentes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION con buscador integrado -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1 class="animate-fadein-up">Encuentra la <span class="gold-text">propiedad ideal</span> para tu futuro</h1>
+            <p class="hero-sub animate-fadein-up delay-1">Descubre las mejores oportunidades en bienes raíces con asesoría personalizada.</p>
+            
+            <!-- Buscador de propiedades -->
+            <div class="search-box animate-fadein-up delay-2">
+                <form id="propertySearch" class="search-form">
+                    <div class="search-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="Ciudad o zona" id="city">
+                    </div>
+                    <div class="search-group">
+                        <i class="fas fa-building"></i>
+                        <select id="propertyType">
+                            <option value="">Tipo de propiedad</option>
+                            <option value="casa">Casa</option>
+                            <option value="departamento">Departamento</option>
+                            <option value="terreno">Terreno</option>
+                            <option value="comercial">Comercial</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <i class="fas fa-dollar-sign"></i>
+                        <select id="priceRange">
+                            <option value="">Rango de precio</option>
+                            <option value="0-200000">Hasta $200,000</option>
+                            <option value="200000-500000">$200,000 - $500,000</option>
+                            <option value="500000-1000000">$500,000 - $1M</option>
+                            <option value="1000000+">Más de $1M</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary search-btn">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTROS RÁPIDOS -->
+    <section class="quick-filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="casa">Casas</button>
+                <button class="filter-btn" data-filter="departamento">Departamentos</button>
+                <button class="filter-btn" data-filter="terreno">Terrenos</button>
+                <button class="filter-btn" data-filter="comercial">Comerciales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPIEDADES DESTACADAS -->
+    <section id="propiedades" class="featured-properties">
+        <div class="container">
+            <div class="section-header">
+                <h2>Propiedades <span class="gold-text">destacadas</span></h2>
+                <p>Las mejores opciones seleccionadas para ti.</p>
+            </div>
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Propiedad 1 -->
+                <div class="property-card" data-category="casa">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Casa moderna">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$450,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Casa moderna con jardín</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> La Molina, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-bed"></i> 4</span>
+                            <span><i class="fas fa-bath"></i> 3</span>
+                            <span><i class="fas fa-vector-square"></i> 280 m²</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Propiedad 2 -->
+                <div class="property-card" data-category="departamento">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apartamento lujoso">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$320,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Penthouse vista al mar</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Miraflores, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-bed"></i> 3</span>
+                            <span><i class="fas fa-bath"></i> 2</span>
+                            <span><i class="fas fa-vector-square"></i> 150 m²</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Propiedad 3 -->
+                <div class="property-card" data-category="casa">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Casa de campo">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$580,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Hacienda con piscina</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Cieneguilla, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-bed"></i> 5</span>
+                            <span><i class="fas fa-bath"></i> 4</span>
+                            <span><i class="fas fa-vector-square"></i> 450 m²</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Propiedad 4 -->
+                <div class="property-card" data-category="terreno">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Terreno">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$150,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Terreno urbanizable</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Lurín, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-vector-square"></i> 1,200 m²</span>
+                            <span><i class="fas fa-road"></i> 20 m frente</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Propiedad 5 -->
+                <div class="property-card" data-category="comercial">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Local comercial">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$890,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Local en zona comercial</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> San Isidro, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-vector-square"></i> 350 m²</span>
+                            <span><i class="fas fa-store-alt"></i> 3 ambientes</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Propiedad 6 -->
+                <div class="property-card" data-category="departamento">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Departamento">
+                        <div class="image-overlay">
+                            <span class="overlay-price">$210,000</span>
+                            <a href="#" class="btn btn-small">Ver propiedad</a>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Departamento en condominio</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Santiago de Surco, Lima</p>
+                        <div class="property-details">
+                            <span><i class="fas fa-bed"></i> 2</span>
+                            <span><i class="fas fa-bath"></i> 2</span>
+                            <span><i class="fas fa-vector-square"></i> 95 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDER DE PROPIEDADES PREMIUM -->
+    <section class="premium-slider">
+        <div class="container">
+            <div class="section-header">
+                <h2>Propiedades <span class="gold-text">premium</span></h2>
+                <p>Exclusividad y lujo en las mejores ubicaciones.</p>
+            </div>
+            <div class="slider-container">
+                <button class="slider-control prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Slide 1 -->
+                    <div class="slider-item">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mansión">
+                        <div class="slider-info">
+                            <h3>Mansión contemporánea</h3>
+                            <p>$2,500,000 · 8 hab · 10 baños</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slider-item">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Villa">
+                        <div class="slider-info">
+                            <h3>Villa mediterránea</h3>
+                            <p>$1,890,000 · 6 hab · 7 baños</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slider-item">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ático">
+                        <div class="slider-info">
+                            <h3>Ático dúplex</h3>
+                            <p>$1,200,000 · 4 hab · 4 baños</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="slider-item">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Casa">
+                        <div class="slider-info">
+                            <h3>Casa de lujo con vista</h3>
+                            <p>$3,200,000 · 7 hab · 9 baños</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 (duplicado para loop) -->
+                    <div class="slider-item">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mansión">
+                        <div class="slider-info">
+                            <h3>Mansión contemporánea</h3>
+                            <p>$2,500,000 · 8 hab · 10 baños</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-control next" id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA SECCIÓN (placeholder) -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ubicaciones <span class="gold-text">estratégicas</span></h2>
+                <p>Encuentra propiedades en las mejores zonas de la ciudad.</p>
+            </div>
+            <div class="map-placeholder">
+                <img src="https://via.placeholder.com/1200x400/F5F5F4/1F7A63?text=VISTA+PREVIA+DEL+MAPA" alt="Mapa">
+                <div class="map-markers">
+                    <span class="marker" style="top: 30%; left: 20%;"><i class="fas fa-map-marker-alt"></i></span>
+                    <span class="marker" style="top: 50%; left: 40%;"><i class="fas fa-map-marker-alt"></i></span>
+                    <span class="marker" style="top: 70%; left: 60%;"><i class="fas fa-map-marker-alt"></i></span>
+                    <span class="marker" style="top: 40%; left: 80%;"><i class="fas fa-map-marker-alt"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENTES INMOBILIARIOS -->
+    <section id="agentes" class="agents">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestros <span class="gold-text">agentes</span></h2>
+                <p>Profesionales con experiencia para asesorarte.</p>
+            </div>
+            <div class="agents-grid">
+                <div class="agent-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agente">
+                    <h3>Carlos Mendoza</h3>
+                    <p class="position">Especialista en propiedades de lujo</p>
+                    <div class="agent-contact">
+                        <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                        <p><i class="fas fa-envelope"></i> c.mendoza@nexo.com</p>
+                    </div>
+                </div>
+                <div class="agent-card reveal">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agente">
+                    <h3>Laura Gómez</h3>
+                    <p class="position">Asesora en departamentos</p>
+                    <div class="agent-contact">
+                        <p><i class="fas fa-phone"></i> +51 987 654 322</p>
+                        <p><i class="fas fa-envelope"></i> l.gomez@nexo.com</p>
+                    </div>
+                </div>
+                <div class="agent-card reveal">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agente">
+                    <h3>Javier Ruiz</h3>
+                    <p class="position">Especialista en terrenos</p>
+                    <div class="agent-contact">
+                        <p><i class="fas fa-phone"></i> +51 987 654 323</p>
+                        <p><i class="fas fa-envelope"></i> j.ruiz@nexo.com</p>
+                    </div>
+                </div>
+                <div class="agent-card reveal">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agente">
+                    <h3>Ana Torres</h3>
+                    <p class="position">Asesora en propiedades comerciales</p>
+                    <div class="agent-contact">
+                        <p><i class="fas fa-phone"></i> +51 987 654 324</p>
+                        <p><i class="fas fa-envelope"></i> a.torres@nexo.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lo que dicen <span class="gold-text">nuestros clientes</span></h2>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Cliente">
+                        <p>"Encontré la casa de mis sueños gracias a Nexo Inmobiliario. Profesionales y atentos en todo momento."</p>
+                        <h4>Roberto Álvarez</h4>
+                        <span>Comprador</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1494790108777-3f0c5a0f9b3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Cliente">
+                        <p>"Vendí mi departamento en tiempo récord. Su equipo conoce muy bien el mercado."</p>
+                        <h4>Marta Sanz</h4>
+                        <span>Vendedora</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Cliente">
+                        <p>"Asesoramiento experto para mi primera inversión inmobiliaria. Recomendados 100%."</p>
+                        <h4>Pedro Casas</h4>
+                        <span>Inversionista</span>
+                    </div>
+                    <!-- Duplicados para loop -->
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Cliente">
+                        <p>"Encontré la casa de mis sueños gracias a Nexo Inmobiliario. Profesionales y atentos en todo momento."</p>
+                        <h4>Roberto Álvarez</h4>
+                        <span>Comprador</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-dots" id="testimonialDots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+        <div class="container">
+            <h2>Encuentra la propiedad ideal para tu futuro</h2>
+            <p>Asesoría personalizada sin compromiso.</p>
+            <a href="#contacto" class="btn btn-primary btn-large">Contactar un asesor <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <p>Estamos listos para ayudarte a encontrar tu próximo hogar o inversión.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form reveal">
+                    <form action="#" method="post">
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Teléfono" required>
+                        <textarea rows="5" placeholder="¿Qué tipo de propiedad buscas?" required></textarea>
+                        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                    </form>
+                </div>
+                <div class="contact-info reveal">
+                    <h3>Oficina principal</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Larco 1234, Miraflores, Lima</p>
+                    <p><i class="fas fa-phone"></i> +51 1 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@nexoinmobiliario.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">Nexo<span>Inmobiliario</span></a>
+                    <p>Más de 15 años asesorando a familias e inversores en la compra y venta de propiedades exclusivas.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Enlaces rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#propiedades">Propiedades</a></li>
+                        <li><a href="#agentes">Agentes</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#">Casas</a></li>
+                        <li><a href="#">Departamentos</a></li>
+                        <li><a href="#">Terrenos</a></li>
+                        <li><a href="#">Locales comerciales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026. Web creada por Alejandro Azcorra con inteligencia artificial.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
